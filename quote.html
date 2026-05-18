@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Get a Quote - KLG Associates</title>
+    <link rel="icon" type="image/x-icon" href="Klg.jpg">
+    <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#f76902',
+                        secondary: '#4cbb17',
+                        tertiary: '#005ce6'
+                    },
+                    borderRadius: {
+                        'none': '0px',
+                        'sm': '4px',
+                        DEFAULT: '8px',
+                        'md': '12px',
+                        'lg': '14px',
+                        'xl': '20px',
+                        '2xl': '24px',
+                        '3xl': '32px',
+                        'full': '9999px',
+                        'button': '8px'
+                    },
+                    fontFamily: {
+                        'pacifico': ['Pacifico', 'serif'],
+                        'inter': ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+  <style>
+    html,body{height:100%;}
+    body{font-family:'Open Sans',sans-serif;background:var(--white);}
+
+    /* Hero slides */
+    .hero-slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transform:translateY(10px);transition:opacity .8s ease, transform .8s ease;}
+    .hero-slide.is-active{opacity:1;transform:translateY(0);}    
+
+    /* Fade for testimonials */
+    .fade-in{animation:fadeIn .6s ease both}
+    @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+    /* CTA gradient animation */
+    .cta-gradient{background:linear-gradient(90deg,var(--accent-blue),#3b82f6,#60a5fa);background-size:200% 200%;animation:shift 8s linear infinite}
+    @keyframes shift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+
+    /* small utilities */
+    .card-hover{transition:transform .28s cubic-bezier(.2,.9,.2,1), box-shadow .28s}
+    .card-hover:hover{transform:translateY(-6px);box-shadow:0 10px 30px rgba(2,6,23,.6)}
+
+    /* Make sure hero text is readable on dark background when Tailwind body is dark */
+    .hero-content h1, .hero-content p{color:inherit}
+  </style>
+  <style>
+  /* Chat widget styles (copied from index.html) */
+  /* Place the chat FAB on the left side (opposite the Call/WhatsApp icons) */
+  #klg-chat{display:flex;justify-content:flex-start;align-items:flex-end;position:fixed;z-index:50}
+  /* Base (mobile): left ~ left-4 (1rem) and vertically positioned */
+  #klg-chat{left:1rem;bottom:3.75rem} /* 60px */
+  .klg-chat-fab{background:#0ea5e9;color:#fff;border-radius:9999px;width:56px;height:56px;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 30px rgba(14,165,233,0.18);border:none;cursor:pointer}
+  .klg-chat-window{background:#0f1724;color:#e6eef8;border-radius:12px;overflow:hidden;box-shadow:0 18px 60px rgba(2,6,23,.6);display:flex;flex-direction:column;max-height:70vh}
+  .klg-chat-header{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;background:linear-gradient(90deg,#0ea5e9,#06b6d4);color:#002233}
+  .klg-chat-actions{display:flex;gap:6px;align-items:center}
+  .klg-chat-action{background:transparent;border:none;color:#002233;padding:4px 6px;border-radius:8px;cursor:pointer;text-decoration:none}
+  .klg-chat-messages{padding:12px;display:flex;flex-direction:column;gap:10px;overflow:auto;background:linear-gradient(180deg,#071123,transparent);min-height:160px}
+  .klg-msg{max-width:82%;padding:8px 10px;border-radius:10px;line-height:1.3}
+  .klg-msg.user{align-self:flex-end;background:#e6f6ff;color:#012233}
+  .klg-msg.agent{align-self:flex-start;background:#062334;color:#e6f6ff}
+  .klg-typing{width:40px;height:20px;border-radius:6px;background:rgba(255,255,255,0.06);display:flex;gap:4px;align-items:center;padding:6px}
+  .klg-typing span{display:block;width:6px;height:6px;background:#9bdcff;border-radius:50%;animation:klg-bounce 1s infinite}
+  .klg-typing span:nth-child(2){animation-delay:.15s}
+  .klg-typing span:nth-child(3){animation-delay:.3s}
+  @keyframes klg-bounce{0%{opacity:.3;transform:translateY(0)}50%{opacity:1;transform:translateY(-4px)}100%{opacity:.3;transform:translateY(0)}}
+  .klg-chat-input{display:flex;gap:8px;padding:10px;border-top:1px solid rgba(255,255,255,0.03);background:linear-gradient(180deg,rgba(2,6,23,0.6),transparent)}
+  .klg-chat-input input{flex:1;padding:8px 10px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:rgba(255,255,255,0.02);color:#e6eef8}
+  .klg-chat-input button{background:#06b6d4;color:#002233;padding:8px 10px;border-radius:8px;border:none;cursor:pointer}
+  .klg-chat-footer{padding:8px 12px;background:transparent;text-align:center}
+
+  @media (max-width:640px){
+    #klg-chat{left:12px;right:auto;bottom:92px}
+    .klg-chat-window{width:92vw}
+  }
+  /* Small screens (sm): match Tailwind's sm:left-6 (~1.5rem) */
+  @media (min-width:640px){
+    #klg-chat{left:1.5rem;bottom:60px}
+  }
+  /* Medium and up: match Tailwind's md:left-8 (~2rem) and adjust vertical position */
+  @media (min-width:768px) {
+    #klg-chat{left:2rem;bottom:4.5rem} /* 72px */
+  }
+  </style>
+</head>
+<body class="antialiased text-slate-100">
+
+  <!-- NAVBAR -->
+ <header class="fixed top-0 w-full z-50 bg-white shadow-lg backdrop-blur-sm border-b border-white/6">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16">
+      <!-- logo -->
+      <a href="index.html" class="flex items-center gap-3">
+        <div class="h-14 w-14 rounded-md bg-gradient-to-tr from-blue-600 to-green-500 flex items-center justify-center text-white font-bold">
+          <img src="Klg.jpg" alt="KLG Associates">
+        </div>
+        <div class="hidden sm:block">
+          <div class="font-semibold text-black"><span class="text-primary">K</span><span class="text-secondary">L</span><span class="text-tertiary">G</span> Associates</div>
+          <div class="text-xs text-gray-600">HR • Accounting • Compliance </div>
+        </div>
+      </a>
+
+      <!-- center nav -->
+      <nav class="hidden md:flex md:space-x-8 md:mx-auto">
+        <a href="index.html" class="py-2 px-1 text-sm text-gray-700 hover:text-primary transition">Home</a>
+        <a href="about.html" class="py-2 px-1 text-sm text-gray-700 hover:text-primary transition">About</a>
+        <a href="services.html" class="py-2 px-1 text-sm text-gray-700 hover:text-primary transition">Services</a>
+        <a href="portfolio.html" class="py-2 px-1 text-sm text-gray-700 hover:text-primary transition">Portfolio</a>
+        <a href="contact.html" class="py-2 px-1 text-sm text-gray-700 hover:text-primary transition">Contact</a>
+      </nav>
+
+      <!-- cta + mobile -->
+      <div class="flex items-center gap-3">
+        <a href="quote.html" class="hidden md:inline-flex items-center px-4 py-2 bg-primary text-black rounded-md text-sm font-medium shadow hover:brightness-95 transition">Get a Quote</a>
+
+        <button id="mobileMenuButton" aria-expanded="false" class="md:hidden p-2 rounded-md bg-white/5 hover:bg-white/10 transition">
+          <svg id="menuOpenIcon" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-slate-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          <svg id="menuCloseIcon" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-slate-600 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- mobile menu -->
+  <div id="mobileMenu" class="md:hidden hidden border-t border-white/6 bg-white/80 fixed top-16 left-0 w-full z-40">
+    <div class="px-4 pt-4 pb-6 space-y-3">
+      <a href="index.html" class="block py-2 font-medium text-gray-700">Home</a>
+      <a href="about.html" class="block py-2 font-medium text-gray-700">About</a>
+      <a href="services.html" class="block py-2 font-medium text-gray-700">Services</a>
+      <a href="portfolio.html" class="block py-2 font-medium text-gray-700">Portfolio</a>
+      <a href="contact.html" class="block py-2 font-medium text-gray-700">Contact</a>
+      <a href="quote.html" class="block mt-2 px-4 py-2 bg-orange-500 text-black rounded-md text-center font-semibold">Get a Quote</a>
+    </div>
+  </div>
+</header>
+ <main>
+<section class="relative py-16 bg-gray-50 overflow-hidden">
+  <!-- Decorative Premium Background (z-0, behind content) -->
+  <div class="pointer-events-none select-none z-0">
+    <div class="absolute -top-32 -left-32 w-[500px] h-[500px] bg-gradient-to-br from-orange-200 via-orange-100 to-white rounded-full  opacity-60"></div>
+    <div class="absolute top-1/2 right-0 w-[400px] h-[400px] bg-gradient-to-tr from-blue-200 via-blue-100 to-white rounded-full  opacity-50"></div>
+    <div class="absolute bottom-0 left-1/2 w-[300px] h-[300px] bg-gradient-to-br from-green-200 via-green-100 to-white rounded-full opacity-40"></div>
+    <div class="absolute top-1/3 left-1/4 w-40 h-40 bg-gradient-to-br from-orange-400/30 to-transparent rounded-full opacity-30"></div>
+  </div>
+    <!-- Enhanced Decorative Premium Background (z-0, behind content) -->
+    <div class="pointer-events-none select-none z-0">
+      <!-- Large gradient orb top left -->
+      <div class="absolute -top-40 -left-40 w-[600px] h-[600px] bg-gradient-to-br from-orange-300 via-orange-100 to-white rounded-full  opacity-70"></div>
+      <!-- Green orb bottom left -->
+      <div class="absolute -top-40 left-1/4 w-[440px] h-[440px] bg-gradient-to-br from-green-300 via-green-100 to-white rounded-full  opacity-50"></div>
+      <!-- Subtle purple orb bottom right -->
+      <div class="absolute bottom-10 right-10 w-[220px] h-[220px] bg-gradient-to-tr from-purple-200 via-purple-100 to-white rounded-full  opacity-40"></div>
+      <!-- Subtle dot pattern overlay -->
+      <svg class="absolute left-0 top-0 w-full h-full opacity-10" style="z-index:-1" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%"><defs><pattern id="dots" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="2" fill="#fbbf24"/></pattern></defs><rect width="100%" height="100%" fill="url(#dots)"/></svg>
+    </div>
+  <div class="relative z-10">
+  <div class="max-w-7xl mx-auto px-6 lg:px-8">
+    <div class="text-center mb-12 mt-8">
+      <h2 class="text-4xl font-bold text-gray-900 mb-4">Request a Free Quote</h2>
+      <p class="text-lg text-gray-600">Fill out the form below and we'll get back to you with a personalized quote.</p>
+    </div>
+    
+    <div class="flex items-center justify-center gap-12 flex-col lg:flex-row">
+  <!-- All main content is now inside z-10 for overlay -->
+      <!-- Contact Form -->
+      <div class="bg-white shadow-lg rounded-xl p-8">
+        <h3 class="text-3xl font-semibold text-gray-900 mb-6">Send Us a Message</h3>
+               <form data-readdy-form="true" id="contact-form" class="space-y-6" novalidate action="https://formsubmit.co/info@klg.co.in" method="POST">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6"><div>
+                <label for="name" name="name" class="block text-sm font-medium text-gray-700 mb-2">Full Name *</label>
+                <input id="name" required="" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm" placeholder="Enter your full name" type="text" value="" name="name">
+              </div>
+              <div>
+                <label for="email" name="email" class="block text-sm font-medium text-gray-700 mb-2">Email Address *</label>
+                <input id="email" required="" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm" placeholder="Enter your email" type="email" value="" name="email">
+              </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6"><div>
+              <label for="phone" name="phone" class="block text-sm font-medium text-gray-700 mb-2">Phone Number</label>
+              <input id="phone" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm" placeholder="Enter your phone number" type="tel" value="" name="phone">
+            </div>
+            <div>
+              <label for="service" name="service" class="block text-sm font-medium text-gray-700 mb-2">Service Interested In</label>
+              <div class="relative">
+                <select id="service" name="service" class="text-black w-full px-4 py-3 pr-8 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm appearance-none bg-white">
+                  <option value="" class="text-gray-800">Select a service</option>
+                  <option value="HR & Payroll Services" class="text-gray-800">HR & Payroll Services</option>
+                  <option value="Statutory Compliance Services" class="text-gray-800">Statutory Compliance Services</option>
+                  <option value="Accounting & Auditing Services" class="text-gray-800">Accounting & Auditing Services</option>
+                  <option value="Manpower Services" class="text-gray-800">Manpower Services</option>
+                  <option value="General Inquiry" class="text-gray-800">General Inquiry</option>
+                </select>
+                <i class="ri-arrow-down-s-line absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 pointer-events-none"></i>
+              </div>
+            </div>
+          </div>
+          <div class="mb-6">
+            <label for="message" name="message" class="block text-sm font-medium text-gray-700 mb-2">Message *</label>
+            <textarea id="message" name="message" required="" rows="4" maxlength="1000" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm text-gray-800 resize-vertical" placeholder="Tell us about your requirements..."></textarea>
+            <div class="text-right text-xs text-gray-500 mt-1">0/1000 characters</div>
+          </div>
+          <button type="submit" class="inline-flex items-center justify-center font-semibold transition-all duration-200 cursor-pointer whitespace-nowrap bg-primary text-white hover:bg-primary-700 focus:ring-2 focus:ring-primary-500 px-8 py-4 text-lg rounded-xl w-full">Send Message</button>
+        </form>
+        <div class="mt-6 text-sm text-gray-500">
+          or call us now  for immediate assistance :
+          <a href="tel:+917090826994" class="text-blue-900 hover:underline text-lg">+91 70908 26994</a>
+        </div>
+        <!-- Validation Message -->
+        <p id="formMsg" class="mt-4 text-center text-sm text-green-600 hidden">
+          ✅ Thank you! Your message has been sent successfully.
+        </p>
+      </div>
+      <!-- Service Offers Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10 w-full max-w-2xl z-10">
+        <div class="bg-primary/10 border border-purple-100 rounded-xl shadow-lg p-6 flex flex-col items-center card-hover">
+          <i class="ri-user-settings-line text-4xl text-primary mb-3"></i>
+          <h4 class="font-bold text-lg mb-2 text-gray-900">HR & Payroll</h4>
+          <p class="text-gray-600 text-center mb-2">Payroll, onboarding, and HR advisory.</p>
+        </div>
+        <div class="bg-secondary/10 border border-green-100 rounded-xl shadow-lg p-6 flex flex-col items-center card-hover">
+          <i class="ri-shield-check-line text-4xl text-green-600 mb-3"></i>
+          <h4 class="font-bold text-lg mb-2 text-gray-900">Statutory Compliance</h4>
+          <p class="text-gray-600 text-center mb-2">PF, ESI, PT, and labor law compliance.</p>
+        </div>
+         <div class="bg-tertiary/10 border border-blue-100 rounded-xl shadow-lg p-6 flex flex-col items-center card-hover">
+          <i class="ri-bar-chart-box-line text-4xl text-blue-600 mb-3"></i>
+          <h4 class="font-bold text-lg mb-2 text-gray-900">Accounting & Auditing</h4>
+          <p class="text-gray-600 text-center mb-2">Accurate bookkeeping, GST, and audit support.</p>
+        </div>
+        <div class="bg-purple-600/10 border border-orange-100 rounded-xl shadow-lg p-6 flex flex-col items-center card-hover">
+          <i class="ri-group-line text-4xl text-purple-600 mb-3"></i>
+          <h4 class="font-bold text-lg mb-2 text-gray-900">Manpower Services</h4>
+          <p class="text-gray-600 text-center mb-2">Get skilled, verified manpower for your business.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Simple Form Validation Script -->
+<script>
+  document.getElementById("contactForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+    document.getElementById("formMsg").classList.remove("hidden");
+    this.reset();
+  });
+</script>
+
+<!-- FontAwesome for Social Icons -->
+<script src="https://kit.fontawesome.com/your-kit-id.js" crossorigin="anonymous"></script>
+
+<!-- Floating Call Now Button -->
+<a href="tel:+917090826994" aria-label="Call Now"
+   class="fixed z-50 bottom-24 right-4 sm:right-6 md:bottom-28 md:right-8 bg-blue-600 hover:bg-blue-700 rounded-full shadow-lg p-3 flex items-center justify-center transition-colors duration-200"
+   style="box-shadow: 0 4px 24px rgba(59, 130, 246, 0.3);">
+  <i class="ri-phone-line text-white text-3xl sm:text-4xl"></i>
+</a>
+
+<!-- Floating WhatsApp Icon -->
+<a href="https://wa.me/917090826994" target="_blank" aria-label="Chat on WhatsApp"
+   class="fixed z-50 bottom-6 right-4 sm:right-6 md:bottom-8 md:right-8 bg-green-500 hover:bg-green-600 rounded-full shadow-lg p-3 flex items-center justify-center transition-colors duration-200"
+   style="box-shadow: 0 4px 24px rgba(37, 211, 102, 0.3);">
+  <i class="ri-whatsapp-fill text-white text-3xl sm:text-4xl"></i>
+</a>
+
+
+  <!-- FOOTER -->
+    <footer class="bg-gray-900 text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-5 gap-8">
+        <div class="col-span-1 md:col-span-2">
+          <div class="flex items-center gap-3 mb-4">
+            <img alt="Company Logo" class="h-12 w-auto" src="Klg.jpg">
+            <h2 class="text-xl font-bold text-white"><span class="text-primary">K</span><span class="text-secondary">L</span><span class="text-tertiary">G</span> Associates</h2>
+          </div><p class="text-gray-300 mb-6 text-sm leading-relaxed">Your trusted partner for effortless business services. We simplify complex business operations with professional expertise and reliable solutions.</p>
+          <div>
+            <h4 class="text-sm font-semibold mb-3 text-gray-400">Follow Us</h4>
+            <div class="flex space-x-3">
+              <a href="https://www.facebook.com/profile.php?id=61580997968500" class="w-8 h-8 bg-gray-800 rounded-full flex items-center justify-center hover:bg-primary-600 transition-colors duration-200 cursor-pointer">
+                <i class="ri-facebook-fill text-lg"></i>
+              </a>
+              <a href="https://wa.me/917090826994" class="w-8 h-8 bg-gray-800 rounded-full flex items-center justify-center hover:bg-primary-600 transition-colors duration-200 cursor-pointer">
+                <i class="ri-whatsapp-fill text-lg"></i>
+              </a>
+              <a href="#" class="w-8 h-8 bg-gray-800 rounded-full flex items-center justify-center hover:bg-primary-600 transition-colors duration-200 cursor-pointer">
+                <i class="ri-linkedin-fill text-lg"></i>
+              </a>
+              <a href="https://www.instagram.com/klgassociate_7090/?hl=en" class="w-8 h-8 bg-gray-800 rounded-full flex items-center justify-center hover:bg-primary-600 transition-colors duration-200 cursor-pointer">
+                <i class="ri-instagram-fill text-lg"></i>
+              </a>
+              <a href="#" class="w-8 h-8 bg-gray-800 rounded-full flex items-center justify-center hover:bg-primary-600 transition-colors duration-200 cursor-pointer">
+                <i class="ri-youtube-fill text-lg"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+        <div>
+          <h3 class="text-lg font-semibold mb-4 text-secondary-400">Quick Links</h3>
+          <ul class="space-y-2">
+            <li><a href="index.html" class="text-gray-300 hover:text-primary-400 transition-colors duration-200 cursor-pointer text-sm">Home</a></li>
+            <li><a href="services.html" class="text-gray-300 hover:text-primary-400 transition-colors duration-200 cursor-pointer text-sm">Services</a></li>
+            <li><a href="about.html" class="text-gray-300 hover:text-primary-400 transition-colors duration-200 cursor-pointer text-sm">About</a></li>
+            <li><a href="portfolio.html" class="text-gray-300 hover:text-primary-400 transition-colors duration-200 cursor-pointer text-sm">Projects</a></li>
+            <li><a href="contact.html" class="text-gray-300 hover:text-primary-400 transition-colors duration-200 cursor-pointer text-sm">Contact</a></li>
+          </ul>
+        </div>
+       <div>
+          <h3 class="text-lg font-semibold mb-4 text-secondary-400">Services</h3>
+          <ul class="space-y-2">
+            <li><a href="hr.html" class="text-gray-300 hover:text-primary-400 transition-colors duration-200 cursor-pointer text-sm">HR & Payroll Services</a></li>
+            <li><a href="statutory.html" class="text-gray-300 hover:text-primary-400 transition-colors duration-200 cursor-pointer text-sm">Statutory Compliances</a></li>
+            <li><a href="accounting.html" class="text-gray-300 hover:text-primary-400 transition-colors duration-200 cursor-pointer text-sm">Accounting & Auditing Services</a></li>
+            <li><a href="manpower.html" class="text-gray-300 hover:text-primary-400 transition-colors duration-200 cursor-pointer text-sm">Manpower Services</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="text-lg font-semibold mb-4 text-secondary-400">Newsletter</h3>
+          <p class="text-gray-300 mb-4 text-sm">Subscribe to get updates and business tips.</p>
+          <form class="space-y-3" data-readdy-form="true" id="newsletter-form">
+            <div class="flex flex-col gap-2">
+              <input placeholder="Enter your email" class="px-4 py-2 bg-gray-800 border border-gray-700 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent text-sm" required="" type="email" value="" name="email">
+              <button type="submit" class="px-6 py-2 bg-primary text-white rounded-lg hover:bg-primary/70 focus:outline-none focus:ring-2 focus:ring-primary-500 transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap text-sm font-medium cursor-pointer">Subscribe</button>
+            </div>
+          </form>
+        </div>
+      </div>
+      <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+        <p>© 2025 KLG Associates. All rights reserved | Designed by "The UPliv".</p>
+      </div>
+    </div>
+  </footer>
+  </main>
+
+
+  <script>
+    // SAFELY set year if element exists
+    (function(){
+      const yearEl = document.getElementById('year');
+      if(yearEl) {
+        yearEl.textContent = new Date().getFullYear();
+      }
+
+      // Mobile menu toggle (safe guards)
+      const menuBtn = document.getElementById('mobileMenuButton');
+      const mobileMenu = document.getElementById('mobileMenu');
+      const menuOpenIcon = document.getElementById('menuOpenIcon');
+      const menuCloseIcon = document.getElementById('menuCloseIcon');
+      if(menuBtn && mobileMenu){
+        menuBtn.addEventListener('click', ()=>{
+          const isOpen = !mobileMenu.classList.contains('hidden');
+          if(isOpen){
+            mobileMenu.classList.add('hidden');
+            menuOpenIcon.classList.remove('hidden');
+            menuCloseIcon.classList.add('hidden');
+            menuBtn.setAttribute('aria-expanded','false');
+          } else {
+            mobileMenu.classList.remove('hidden');
+            menuOpenIcon.classList.add('hidden');
+            menuCloseIcon.classList.remove('hidden');
+            menuBtn.setAttribute('aria-expanded','true');
+          }
+        });
+               // Hide mobile menu when clicking outside
+        document.addEventListener('click', function(event) {
+          const isMenuOpen = !mobileMenu.classList.contains('hidden');
+          if (isMenuOpen && !mobileMenu.contains(event.target) && !menuBtn.contains(event.target)) {
+            mobileMenu.classList.add('hidden');
+            menuOpenIcon.classList.remove('hidden');
+            menuCloseIcon.classList.add('hidden');
+            menuBtn.setAttribute('aria-expanded','false');
+          }
+        });
+      }
+    })();
+  </script>
+<!-- KLG Live Chat Widget -->
+<div id="klg-chat" aria-live="polite" class="fixed z-50 bottom-24 left-4 max-w-sm w-80 md:w-96 font-sans">
+  <button id="klg-chat-button" aria-label="Open chat" class="klg-chat-fab" title="Chat with us">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10z" stroke="#fff" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+  </button>
+
+  <div id="klg-chat-window" class="klg-chat-window hidden" role="dialog" aria-modal="false" aria-label="KLG Support Chat">
+    <header class="klg-chat-header">
+      <div>
+        <strong>KLG Support</strong>
+        <div class="text-xs text-gray-300">HR • Accounting • Compliance</div>
+      </div>
+      <div class="klg-chat-actions">
+        <a id="klg-call" href="tel:+917090826994" title="Call now" aria-label="Call now" class="klg-chat-action">📞</a>
+        <a id="klg-wa" href="https://wa.me/917090826994" target="_blank" rel="noopener" title="WhatsApp" class="klg-chat-action">💬</a>
+        <button id="klg-close" aria-label="Close chat" class="klg-chat-action">✕</button>
+      </div>
+    </header>
+
+    <div id="klg-messages" class="klg-chat-messages" tabindex="0" aria-live="polite">
+      <!-- messages appended here -->
+    </div>
+
+    <form id="klg-form" class="klg-chat-input" action="#" onsubmit="return false;">
+      <input id="klg-input" type="text" placeholder="Ask about HR, payroll, compliance, quotes..." aria-label="Type your message" autocomplete="off">
+      <button id="klg-send" aria-label="Send message">Send</button>
+    </form>
+
+    <div class="klg-chat-footer text-xs text-gray-400">If you prefer, call us at <a href="tel:+917090826994" class="underline">+91 70908 26994</a></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  // Minimal rule-based KLG assistant tailored to services
+  const services = {
+    hr: 'We provide HR & Payroll Services — payroll processing, attendance, HR policies, and employee onboarding. Would you like a payroll quote or HR consulting?',
+    payroll: 'Our payroll service covers salary processing, PT/ESI/PF calculations, payslips and statutory remittances. For quotes, please tell us number of employees.',
+    compliance: 'We handle Statutory Compliances including GST, PF, ESI, Profession Tax, Shop & Establishment registrations and returns.',
+    accounting: 'Accounting & Auditing: bookkeeping, reconciliations, financial statements, and tax filing. Tell us which service you need (bookkeeping, audit, income tax).',
+    manpower: 'Manpower Services: temporary staffing, payroll outsourcing and contract staffing tailored for your business needs.',
+    quote: 'To prepare a quote, please tell us the service (HR / Accounting / Compliance / Manpower) and the approximate size of your organization (number of employees).',
+    contact: 'You can call us at +91 70908 26994 or WhatsApp us at the same number. I can connect you to a representative — would you like that?',
+    hello: 'Hello! I\'m the KLG Assistant. I can help with HR, Accounting, Compliance, and Manpower services. What do you need help with today?'
+  };
+
+  const chatBtn = document.getElementById('klg-chat-button');
+  const chatWindow = document.getElementById('klg-chat-window');
+  const closeBtn = document.getElementById('klg-close');
+  const messages = document.getElementById('klg-messages');
+  const form = document.getElementById('klg-form');
+  const input = document.getElementById('klg-input');
+  const callLink = document.getElementById('klg-call');
+  const waLink = document.getElementById('klg-wa');
+
+  function appendMessage(text, sender='agent', attributes={}){
+    const el = document.createElement('div');
+    el.className = 'klg-msg ' + (sender==='user' ? 'user' : 'agent');
+    el.textContent = text;
+    if(attributes.html){ el.innerHTML = attributes.html; }
+    messages.appendChild(el);
+    messages.scrollTop = messages.scrollHeight;
+  }
+
+  function showTyping(cb){
+    const t = document.createElement('div');
+    t.className = 'klg-typing';
+    t.innerHTML = '<span></span><span></span><span></span>';
+    messages.appendChild(t);
+    messages.scrollTop = messages.scrollHeight;
+    return setTimeout(()=>{ t.remove(); cb && cb(); }, 900 + Math.random()*800);
+  }
+
+  function getReply(text){
+    const t = text.toLowerCase();
+    if(/(hi|hello|hey|good morning|good evening)/.test(t)) return services.hello;
+    if(/(hr|payroll|payslip|employee)/.test(t)) return services.hr;
+    if(/(statutory|gst|pf|esi|profession|shop|establish)/.test(t)) return services.compliance;
+    if(/(account|bookkeep|audit|tax|income)/.test(t)) return services.accounting;
+    if(/(manpower|staff|hiring|recruit|temporary)/.test(t)) return services.manpower;
+    if(/(quote|estimate|price|cost)/.test(t)) return services.quote;
+    if(/(contact|call|phone|whatsapp)/.test(t)) return services.contact;
+    // default fallback
+    return 'Thanks for your message. I can help with HR, Accounting, Compliance, Manpower and Quotes. If you want to talk to a human, type "agent" or click the WhatsApp / Call buttons.';
+  }
+
+  function handleUserMessage(text){
+    if(!text || !text.trim()) return;
+    appendMessage(text, 'user');
+    input.value = '';
+
+    if(/^(agent|representative|human|connect)/i.test(text.trim())){
+      showTyping(()=>{
+        appendMessage('Okay — I\'ll connect you. Please use WhatsApp or call and our representative will assist you shortly.');
+      });
+      return;
+    }
+
+    // Simulate typing and reply
+    showTyping(()=>{
+      const reply = getReply(text);
+      appendMessage(reply);
+    });
+  }
+
+  // open chat
+  chatBtn.addEventListener('click', ()=>{
+    chatWindow.classList.toggle('hidden');
+    // focus input when opened
+    if(!chatWindow.classList.contains('hidden')){
+      // small welcome if first open
+      if(!sessionStorage.getItem('klg_chat_seen')){
+        sessionStorage.setItem('klg_chat_seen','1');
+        showTyping(()=> appendMessage(services.hello));
+      }
+      setTimeout(()=> input.focus(),200);
+    }
+  });
+
+  closeBtn.addEventListener('click', ()=> chatWindow.classList.add('hidden'));
+
+  form.addEventListener('submit', (e)=>{
+    e.preventDefault();
+    const text = input.value.trim();
+    handleUserMessage(text);
+  });
+
+  // support send on Enter
+  input.addEventListener('keydown', (e)=>{
+    if(e.key === 'Enter' && !e.shiftKey){
+      e.preventDefault();
+      form.dispatchEvent(new Event('submit'));
+    }
+  });
+
+  // proactive greeting after 6s if user hasn't opened chat
+  setTimeout(()=>{
+    if(!sessionStorage.getItem('klg_chat_seen')){
+      // temporarily show a subtle badge on the fab (small pulse)
+      chatBtn.animate([{boxShadow:'0 8px 30px rgba(14,165,233,0.18)'},{boxShadow:'0 20px 44px rgba(14,165,233,0.32)'}],{duration:900,iterations:2});
+    }
+  },6000);
+
+  // accessibility: focus trap small helper
+  messages.addEventListener('keydown', function(e){ if(e.key==='Escape') closeBtn.click(); });
+
+})();
+</script>
+  </body>
+  </html>
+  </body>
+  </html>

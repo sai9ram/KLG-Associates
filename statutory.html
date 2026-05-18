@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Statutory Compliance Services | KLG Associates</title>
+    <link rel="icon" type="image/x-icon" href="Klg.jpg">
+    <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#f76902',
+                        secondary: '#4cbb17',
+                        tertiary: '#005ce6'
+                    },
+                    borderRadius: {
+                        'none': '0px',
+                        'sm': '4px',
+                        DEFAULT: '8px',
+                        'md': '12px',
+                        'lg': '14px',
+                        'xl': '20px',
+                        '2xl': '24px',
+                        '3xl': '32px',
+                        'full': '9999px',
+                        'button': '8px'
+                    },
+                    fontFamily: {
+                        'pacifico': ['Pacifico', 'serif'],
+                        'inter': ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+  <style>
+    html,body{height:100%;}
+    body{font-family:'Open Sans',sans-serif;background:var(--white);}
+
+    /* Hero slides */
+    .hero-slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transform:translateY(10px);transition:opacity .8s ease, transform .8s ease;}
+    .hero-slide.is-active{opacity:1;transform:translateY(0);}    
+
+    /* Fade for testimonials */
+    .fade-in{animation:fadeIn .6s ease both}
+    @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+    /* CTA gradient animation */
+    .cta-gradient{background:linear-gradient(90deg,var(--accent-blue),#3b82f6,#60a5fa);background-size:200% 200%;animation:shift 8s linear infinite}
+    @keyframes shift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+
+    /* small utilities */
+    .card-hover{transition:transform .28s cubic-bezier(.2,.9,.2,1), box-shadow .28s}
+                      <style>
+                        /* Chat widget styles */
+                        /* Place the chat FAB on the left side (opposite the Call/WhatsApp icons) */
+                        #klg-chat{display:flex;justify-content:flex-start;align-items:flex-end;position:fixed;z-index:50}
+                        /* Base (mobile): left ~ left-4 (1rem) and vertically positioned */
+                        #klg-chat{left:1rem;bottom:3.75rem} /* 60px */
+                        .klg-chat-fab{background:#0ea5e9;color:#fff;border-radius:9999px;width:56px;height:56px;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 30px rgba(14,165,233,0.18);border:none;cursor:pointer}
+                        .klg-chat-window{background:#0f1724;color:#e6eef8;border-radius:12px;overflow:hidden;box-shadow:0 18px 60px rgba(2,6,23,.6);display:flex;flex-direction:column;max-height:70vh}
+                        .klg-chat-header{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;background:linear-gradient(90deg,#0ea5e9,#06b6d4);color:#002233}
+                        .klg-chat-actions{display:flex;gap:6px;align-items:center}
+                        .klg-chat-action{background:transparent;border:none;color:#002233;padding:4px 6px;border-radius:8px;cursor:pointer;text-decoration:none}
+                        .klg-chat-messages{padding:12px;display:flex;flex-direction:column;gap:10px;overflow:auto;background:linear-gradient(180deg,#071123,transparent);min-height:160px}
+                        .klg-msg{max-width:82%;padding:8px 10px;border-radius:10px;line-height:1.3}
+                        .klg-msg.user{align-self:flex-end;background:#e6f6ff;color:#012233}
+                        .klg-msg.agent{align-self:flex-start;background:#062334;color:#e6f6ff}
+                        .klg-typing{width:40px;height:20px;border-radius:6px;background:rgba(255,255,255,0.06);display:flex;gap:4px;align-items:center;padding:6px}
+                        .klg-typing span{display:block;width:6px;height:6px;background:#9bdcff;border-radius:50%;animation:klg-bounce 1s infinite}
+                        .klg-typing span:nth-child(2){animation-delay:.15s}
+                        .klg-typing span:nth-child(3){animation-delay:.3s}
+                        @keyframes klg-bounce{0%{opacity:.3;transform:translateY(0)}50%{opacity:1;transform:translateY(-4px)}100%{opacity:.3;transform:translateY(0)}}
+                        .klg-chat-input{display:flex;gap:8px;padding:10px;border-top:1px solid rgba(255,255,255,0.03);background:linear-gradient(180deg,rgba(2,6,23,0.6),transparent)}
+                        .klg-chat-input input{flex:1;padding:8px 10px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:rgba(255,255,255,0.02);color:#e6eef8}
+                        .klg-chat-input button{background:#06b6d4;color:#002233;padding:8px 10px;border-radius:8px;border:none;cursor:pointer}
+                        .klg-chat-footer{padding:8px 12px;background:transparent;text-align:center}
+
+                        @media (max-width:640px){
+                          #klg-chat{left:12px;right:auto;bottom:92px}
+                          .klg-chat-window{width:92vw}
+                        }
+                        /* Small screens (sm): match Tailwind's sm:left-6 (~1.5rem) */
+                        @media (min-width:640px){
+                          #klg-chat{left:1.5rem;bottom:60px}
+                        }
+                        /* Medium and up: match Tailwind's md:left-8 (~2rem) and adjust vertical position */
+                        @media (min-width:768px) {
+                          #klg-chat{left:2rem;bottom:4.5rem} /* 72px */
+                        }
+                      </style>
+    .card-hover:hover{transform:translateY(-6px);box-shadow:0 10px 30px rgba(2,6,23,.6)}
+
+    /* Make sure hero text is readable on dark background when Tailwind body is dark */
+    .hero-content h1, .hero-content p{color:inherit}
+  </style>
+</head>
+<body class="antialiased text-slate-100">
+
+  <!-- NAVBAR -->
+ <header class="fixed top-0 w-full z-50 bg-white shadow-lg backdrop-blur-sm border-b border-white/6">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16">
+      <!-- logo -->
+      <a href="index.html" class="flex items-center gap-3">
+        <div class="h-14 w-14 rounded-md bg-gradient-to-tr from-blue-600 to-green-500 flex items-center justify-center text-white font-bold">
+          <img src="Klg.jpg" alt="KLG Associates">
+        </div>
+        <div class="hidden sm:block">
+          <div class="font-semibold text-black"><span class="text-primary">K</span><span class="text-secondary">L</span><span class="text-tertiary">G</span> Associates</div>
+          <div class="text-xs text-gray-600">HR • Accounting • Compliance</div>
+        </div>
+      </a>
+
+      <!-- center nav -->
+      <nav class="hidden md:flex md:space-x-8 md:mx-auto">
+        <a href="index.html" class="py-2 px-1 text-sm text-gray-700 hover:text-primary transition">Home</a>
+        <a href="about.html" class="py-2 px-1 text-sm text-gray-700 hover:text-primary transition">About</a>
+        <a href="services.html" class="py-2 px-1 text-sm text-gray-700 hover:text-primary transition">Services</a>
+        <a href="portfolio.html" class="py-2 px-1 text-sm text-gray-700 hover:text-primary transition">Portfolio</a>
+        <a href="contact.html" class="py-2 px-1 text-sm text-gray-700 hover:text-primary transition">Contact</a>
+      </nav>
+
+      <!-- cta + mobile -->
+      <div class="flex items-center gap-3">
+        <a href="quote.html" class="hidden md:inline-flex items-center px-4 py-2 bg-primary text-black rounded-md text-sm font-medium shadow hover:brightness-95 transition">Get a Quote</a>
+
+        <button id="mobileMenuButton" aria-expanded="false" class="md:hidden p-2 rounded-md bg-white/5 hover:bg-white/10 transition">
+          <svg id="menuOpenIcon" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-slate-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          <svg id="menuCloseIcon" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-slate-600 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- mobile menu -->
+  <div id="mobileMenu" class="md:hidden hidden border-t border-white/6 bg-white/80 fixed top-16 left-0 w-full z-40">
+    <div class="px-4 pt-4 pb-6 space-y-3">
+      <a href="index.html" class="block py-2 font-medium text-gray-700">Home</a>
+      <a href="about.html" class="block py-2 font-medium text-gray-700">About</a>
+      <a href="services.html" class="block py-2 font-medium text-gray-700">Services</a>
+      <a href="portfolio.html" class="block py-2 font-medium text-gray-700">Portfolio</a>
+      <a href="contact.html" class="block py-2 font-medium text-gray-700">Contact</a>
+      <a href="quote.html" class="block mt-2 px-4 py-2 bg-orange-500 text-black rounded-md text-center font-semibold">Get a Quote</a>
+    </div>
+  </div>
+</header>
+
+  <!-- HERO: carousel with slides -->
+  <main>
+    <section id="home" class="relative overflow-hidden">
+      <div class="relative h-[480px] md:h-[380px]">
+        <!-- slides container (positioned absolute) -->
+        <div class="absolute inset-0">
+          <div class="hero-slide is-active" style="background-image:url('PF-Registration.jpg'); background-position: center; background-size: cover;"></div>
+          <!-- overlay -->
+          <div class="absolute inset-0 bg-gradient-to-br from-primary/50 via-black/40 to-secondary/50"></div>
+        </div>
+
+        <!-- content -->
+        <div class="relative z-10 max-w-6xl mx-auto px-6 h-full flex flex-col items-center justify-center text-center text-white hero-content">
+          <h1 class="text-3xl md:text-5xl font-extrabold leading-tight mt-9">Statutory Compliance Services</h1>
+          <p class="mt-4 text-lg md:text-xl text-slate-200 max-w-2xl">Comprehensive solutions for all your compliance needs, ensuring your business meets legal requirements effortlessly.</p>
+          <div class="mt-6 flex items-center gap-4">
+            <a href="#" class="px-5 py-3 rounded-md bg-orange-500 text-black font-semibold shadow hover:scale-105 transition">Learn More</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Statutory Compliance Detailing Page -->
+<section class="relative py-20 bg-gradient-to-br from-orange-30 to-white text-gray-800 overflow-hidden">
+  <div class="max-w-6xl mx-auto px-6">
+    <!-- Header -->
+    <div class="text-center mb-14">
+      <h1 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4">Statutory Compliance Services</h1>
+      <p class="text-lg text-gray-600 max-w-3xl mx-auto">
+        Simplify your business compliance with expert <span class="text-secondary font-semibold"> Registrations services</span>.
+        Stay compliant, avoid penalties, and focus on growth while we handle the legalities.
+      </p>
+    </div>
+
+    <!-- Why Choose -->
+    <div class="mb-16 text-center">
+      <h2 class="text-2xl font-bold mb-6">Why Choose <span class="text-primary">K</span><span class="text-secondary">L</span><span class="text-tertiary">G</span> Associates?</h2>
+      <div class="grid md:grid-cols-5 gap-6">
+        <div class="p-6 bg-white rounded-xl shadow hover:shadow-lg transition">
+          <i class="ri-hand-heart-line text-3xl text-secondary mb-3"></i>
+          <p class="font-semibold">End-to-End Support</p>
+        </div>
+        <div class="p-6 bg-white rounded-xl shadow hover:shadow-lg transition">
+          <i class="ri-checkbox-circle-line text-3xl text-secondary mb-3"></i>
+          <p class="font-semibold">100% Compliance</p>
+        </div>
+        <div class="p-6 bg-white rounded-xl shadow hover:shadow-lg transition">
+          <i class="ri-timer-flash-line text-3xl text-secondary mb-3"></i>
+          <p class="font-semibold">Timely Filings</p>
+        </div>
+        <div class="p-6 bg-white rounded-xl shadow hover:shadow-lg transition">
+          <i class="ri-customer-service-2-line text-3xl text-secondary mb-3"></i>
+          <p class="font-semibold">Expert Guidance</p>
+        </div>
+        <div class="p-6 bg-white rounded-xl shadow hover:shadow-lg transition">
+          <i class="ri-wallet-3-line text-3xl text-secondary mb-3"></i>
+          <p class="font-semibold">Affordable Pricing</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Services Covered -->
+    <div class="space-y-20">
+      <!-- Each Service -->
+       <!-- service 1 -->
+      <div class="grid md:grid-cols-2 gap-10 items-center">
+        <img src="teamwork.avif" alt="PF Registration" class="rounded-lg shadow-lg">
+        <div>
+          <h2 class="text-4xl font-bold text-gray-900 mb-4">PF Registration / Filing</h2>
+          <p class="text-gray-600 mb-4 text-lg">Mandatory for organizations with 20+ employees, Provident Fund ensures retirement security for your workforce.</p>
+          <ul class="space-y-2 text-gray-700 text-lg">
+            <li class="flex gap-2"><i class="ri-check-double-line text-secondary mt-1"></i> EPFO Registration</li>
+            <li class="flex gap-2"><i class="ri-check-double-line text-secondary mt-1"></i> Monthly PF Return Filings</li>
+            <li class="flex gap-2"><i class="ri-check-double-line text-secondary mt-1"></i> On-Time Payments</li>
+            <li class="flex gap-2"><i class="ri-check-double-line text-secondary mt-1"></i> Compliance Management</li>
+          </ul>
+        </div>
+      </div>
+      <!-- service 2 -->
+      <div class="grid md:grid-cols-2 gap-10 items-center">
+        <div>
+          <h2 class="text-4xl font-bold text-gray-900 mb-4">ESI Registration / Filing</h2>
+          <p class="text-gray-600 mb-4 text-lg">ESI provides medical benefits to employees earning up to ₹21,000/month. We help you handle the process seamlessly.</p>
+          <ul class="space-y-2 text-gray-700 text-lg">
+            <li class="flex gap-2"><i class="ri-check-double-line text-secondary mt-1"></i> ESI Establishment Registration</li>
+            <li class="flex gap-2"><i class="ri-check-double-line text-secondary mt-1"></i> Employee Enrollment</li>
+            <li class="flex gap-2"><i class="ri-check-double-line text-secondary mt-1"></i> Monthly Return Filing</li>
+            <li class="flex gap-2"><i class="ri-check-double-line text-secondary mt-1"></i> Audit & Inspection Support</li>
+          </ul>
+        </div>
+        <img src="esi.avif" alt="ESI Registration" class="rounded-lg shadow-lg">
+      </div>
+      <!-- service 3 -->
+      <div class="grid md:grid-cols-2 gap-10 items-center">
+        <img src="pf.jpg" alt="Shops & Establishment" class="rounded-lg shadow-lg">
+        <div>
+          <h2 class="text-4xl font-bold text-gray-900 mb-4">Shops & Establishment Registration</h2>
+          <p class="text-gray-600 mb-4 text-lg">Every business must register under the Shops & Establishments Act for legal operation.</p>
+          <ul class="space-y-2 text-gray-700 text-lg">
+            <li class="flex gap-2"><i class="ri-check-double-line text-secondary mt-1"></i> State-Wise Registration</li>
+            <li class="flex gap-2"><i class="ri-check-double-line text-secondary mt-1"></i> Document Preparation</li>
+            <li class="flex gap-2"><i class="ri-check-double-line text-secondary mt-1"></i> License Renewal</li>
+          </ul>
+        </div>
+      </div>
+      <!-- service 4 -->
+      <div class="grid md:grid-cols-2 gap-10 items-center">
+        <div>
+          <h2 class="text-4xl font-bold text-gray-900 mb-4">FSSAI License</h2>
+          <p class="text-gray-600 mb-4 text-lg">Mandatory for food businesses, we help you get the right FSSAI license quickly.</p>
+          <ul class="space-y-2 text-gray-700 text-lg">
+            <li class="flex gap-2"><i class="ri-check-double-line text-secondary mt-1"></i> Basic, State & Central Licenses</li>
+            <li class="flex gap-2"><i class="ri-check-double-line text-secondary mt-1"></i> Application & Renewal</li>
+            <li class="flex gap-2"><i class="ri-check-double-line text-secondary mt-1"></i> Compliance Audits</li>
+          </ul>
+        </div>
+        <img src="food.avif" alt="FSSAI License" class="rounded-lg shadow-lg">
+      </div>
+      <!-- service 5 -->
+      <div class="grid md:grid-cols-2 gap-10 items-center">
+        <img src="druglicence.avif" alt="Drug License" class="rounded-lg shadow-lg">
+        <div>
+          <h2 class="text-4xl font-bold text-gray-900 mb-4">Drug License</h2>
+          <p class="text-gray-600 mb-4 text-lg">For pharmaceutical businesses, a drug license is a must under the Drugs & Cosmetics Act.</p>
+          <ul class="space-y-2 text-gray-700 text-lg">
+            <li class="flex gap-2"><i class="ri-check-double-line text-secondary mt-1"></i> Wholesale & Retail License</li>
+            <li class="flex gap-2"><i class="ri-check-double-line text-secondary mt-1"></i> Document Preparation</li>
+            <li class="flex gap-2"><i class="ri-check-double-line text-secondary mt-1"></i> Application & Approval</li>
+          </ul>
+        </div>
+      </div>
+      <!-- service 6 -->
+      <div class="grid md:grid-cols-2 gap-10 items-center">
+        <div>
+          <h2 class="text-4xl font-bold text-gray-900 mb-4">Factory License</h2>
+          <p class="text-gray-600 mb-4 text-lg">Factories must be registered under the Factories Act, 1948 for safe operations.</p>
+          <ul class="space-y-2 text-gray-700 text-lg">
+            <li class="flex gap-2"><i class="ri-check-double-line text-secondary mt-1"></i> License Registration & Renewals</li>
+            <li class="flex gap-2"><i class="ri-check-double-line text-secondary mt-1"></i> Layout Plan Approvals</li>
+            <li class="flex gap-2"><i class="ri-check-double-line text-secondary mt-1"></i> Safety & Compliance Support</li>
+          </ul>
+        </div>
+        <img src="manpower.jpg" alt="Factory License" class="rounded-lg shadow-lg">
+      </div>
+      <!-- service 7 -->
+      <div class="grid md:grid-cols-2 gap-10 items-center">
+        <img src="professionaltax.jpg" alt="Professional Tax" class="rounded-lg shadow-lg">
+        <div>
+          <h2 class="text-4xl font-bold text-gray-900 mb-4">Professional Tax Registration / Filing</h2>
+          <p class="text-gray-600 mb-4 text-lg">Professional Tax is applicable to employees and businesses at the state level.</p>
+          <ul class="space-y-2 text-gray-700 text-lg">
+            <li class="flex gap-2"><i class="ri-check-double-line text-secondary mt-1"></i> Employer Registration (PTRC)</li>
+            <li class="flex gap-2"><i class="ri-check-double-line text-secondary mt-1"></i> Individual Enrollment (PTEC)</li>
+            <li class="flex gap-2"><i class="ri-check-double-line text-secondary mt-1"></i> Monthly / Annual Filings</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="mt-20 text-center bg-gradient-to-br from-primary/10 to-secondary/10 p-12 rounded-xl shadow-lg">
+      <h2 class="text-4xl font-bold mb-4">Ready to Stay 100% Compliant?</h2>
+      <p class="text-gray-600 mb-6 text-lg">Let <span class="text-primary">K</span><span class="text-secondary">L</span><span class="text-tertiary">G</span> Associates handle your PF & compliance services while you focus on business growth.</p>
+      <a href="contact.html" class="px-6 py-3 bg-secondary text-white font-semibold rounded-md shadow-lg hover:scale-105 transition">Get Started Today</a>
+    </div>
+  </div>
+
+  <!-- Decorative Circles -->
+  <div class="absolute -top-16 -left-16 w-72 h-72 bg-secondary/20 rounded-full blur-3xl"></div>
+  <div class="absolute -bottom-20 -right-20 w-96 h-96 bg-secondary/20 rounded-full blur-3xl"></div>
+</section>
+
+<!-- Floating Call Now Button -->
+<a href="tel:+917090826994" aria-label="Call Now"
+   class="fixed z-50 bottom-24 right-4 sm:right-6 md:bottom-28 md:right-8 bg-blue-600 hover:bg-blue-700 rounded-full shadow-lg p-3 flex items-center justify-center transition-colors duration-200"
+   style="box-shadow: 0 4px 24px rgba(59, 130, 246, 0.3);">
+  <i class="ri-phone-line text-white text-3xl sm:text-4xl"></i>
+</a>
+
+<!-- Floating WhatsApp Icon -->
+<a href="https://wa.me/917090826994" target="_blank" aria-label="Chat on WhatsApp"
+   class="fixed z-50 bottom-6 right-4 sm:right-6 md:bottom-8 md:right-8 bg-green-500 hover:bg-green-600 rounded-full shadow-lg p-3 flex items-center justify-center transition-colors duration-200"
+   style="box-shadow: 0 4px 24px rgba(37, 211, 102, 0.3);">
+  <i class="ri-whatsapp-fill text-white text-3xl sm:text-4xl"></i>
+</a>
+
+
+
+ <!--Footer-->
+  <footer class="bg-gray-900 text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-5 gap-8">
+        <div class="col-span-1 md:col-span-2">
+          <div class="flex items-center gap-3 mb-4">
+            <img alt="Company Logo" class="h-12 w-auto" src="Klg.jpg">
+            <h2 class="text-xl font-bold text-white"><span class="text-primary">K</span><span class="text-secondary">L</span><span class="text-tertiary">G</span> Associates</h2>
+          </div><p class="text-gray-300 mb-6 text-sm leading-relaxed">Your trusted partner for effortless business services. We simplify complex business operations with professional expertise and reliable solutions.</p>
+          <div>
+            <h4 class="text-sm font-semibold mb-3 text-gray-400">Follow Us</h4>
+            <div class="flex space-x-3">
+              <a href="https://www.facebook.com/profile.php?id=61580997968500" class="w-8 h-8 bg-gray-800 rounded-full flex items-center justify-center hover:bg-primary-600 transition-colors duration-200 cursor-pointer">
+                <i class="ri-facebook-fill text-lg"></i>
+              </a>
+              <a href="https://wa.me/917090826994" class="w-8 h-8 bg-gray-800 rounded-full flex items-center justify-center hover:bg-primary-600 transition-colors duration-200 cursor-pointer">
+                <i class="ri-whatsapp-fill text-lg"></i>
+              </a>
+              <a href="#" class="w-8 h-8 bg-gray-800 rounded-full flex items-center justify-center hover:bg-primary-600 transition-colors duration-200 cursor-pointer">
+                <i class="ri-linkedin-fill text-lg"></i>
+              </a>
+              <a href="https://www.instagram.com/klgassociate_7090/?hl=en" class="w-8 h-8 bg-gray-800 rounded-full flex items-center justify-center hover:bg-primary-600 transition-colors duration-200 cursor-pointer">
+                <i class="ri-instagram-fill text-lg"></i>
+              </a>
+              <a href="#" class="w-8 h-8 bg-gray-800 rounded-full flex items-center justify-center hover:bg-primary-600 transition-colors duration-200 cursor-pointer">
+                <i class="ri-youtube-fill text-lg"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+        <div>
+          <h3 class="text-lg font-semibold mb-4 text-secondary-400">Quick Links</h3>
+          <ul class="space-y-2">
+            <li><a href="index.html" class="text-gray-300 hover:text-primary-400 transition-colors duration-200 cursor-pointer text-sm">Home</a></li>
+            <li><a href="services.html" class="text-gray-300 hover:text-primary-400 transition-colors duration-200 cursor-pointer text-sm">Services</a></li>
+            <li><a href="about.html" class="text-gray-300 hover:text-primary-400 transition-colors duration-200 cursor-pointer text-sm">About</a></li>
+            <li><a href="portfolio.html" class="text-gray-300 hover:text-primary-400 transition-colors duration-200 cursor-pointer text-sm">Projects</a></li>
+            <li><a href="contact.html" class="text-gray-300 hover:text-primary-400 transition-colors duration-200 cursor-pointer text-sm">Contact</a></li>
+          </ul>
+        </div>
+      <div>
+          <h3 class="text-lg font-semibold mb-4 text-secondary-400">Services</h3>
+          <ul class="space-y-2">
+            <li><a href="hr.html" class="text-gray-300 hover:text-primary-400 transition-colors duration-200 cursor-pointer text-sm">HR & Payroll Services</a></li>
+            <li><a href="statutory.html" class="text-gray-300 hover:text-primary-400 transition-colors duration-200 cursor-pointer text-sm">Statutory Compliances</a></li>
+            <li><a href="accounting.html" class="text-gray-300 hover:text-primary-400 transition-colors duration-200 cursor-pointer text-sm">Accounting & Auditing Services</a></li>
+            <li><a href="manpower.html" class="text-gray-300 hover:text-primary-400 transition-colors duration-200 cursor-pointer text-sm">Manpower Services</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="text-lg font-semibold mb-4 text-secondary-400">Newsletter</h3>
+          <p class="text-gray-300 mb-4 text-sm">Subscribe to get updates and business tips.</p>
+          <form class="space-y-3" data-readdy-form="true" id="newsletter-form">
+            <div class="flex flex-col gap-2">
+              <input placeholder="Enter your email" class="px-4 py-2 bg-gray-800 border border-gray-700 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent text-sm" required="" type="email" value="" name="email">
+              <button type="submit" class="px-6 py-2 bg-primary text-white rounded-lg hover:bg-primary/70 focus:outline-none focus:ring-2 focus:ring-primary-500 transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap text-sm font-medium cursor-pointer">Subscribe</button>
+            </div>
+          </form>
+        </div>
+      </div>
+      <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+        <p>© 2025 KLG Associates. All rights reserved | Designed by "The UPliv".</p>
+      </div>
+    </div>
+  </footer>
+  </main>
+
+
+  <script>
+    // SAFELY set year if element exists
+    (function(){
+      const yearEl = document.getElementById('year');
+      if(yearEl) {
+        yearEl.textContent = new Date().getFullYear();
+      }
+
+      // Mobile menu toggle (safe guards)
+      const menuBtn = document.getElementById('mobileMenuButton');
+      const mobileMenu = document.getElementById('mobileMenu');
+      const menuOpenIcon = document.getElementById('menuOpenIcon');
+      const menuCloseIcon = document.getElementById('menuCloseIcon');
+      if(menuBtn && mobileMenu){
+        menuBtn.addEventListener('click', ()=>{
+          const isOpen = !mobileMenu.classList.contains('hidden');
+          if(isOpen){
+            mobileMenu.classList.add('hidden');
+            menuOpenIcon.classList.remove('hidden');
+            menuCloseIcon.classList.add('hidden');
+            menuBtn.setAttribute('aria-expanded','false');
+          } else {
+            mobileMenu.classList.remove('hidden');
+            menuOpenIcon.classList.add('hidden');
+            menuCloseIcon.classList.remove('hidden');
+            menuBtn.setAttribute('aria-expanded','true');
+          }
+        });
+               // Hide mobile menu when clicking outside
+        document.addEventListener('click', function(event) {
+          const isMenuOpen = !mobileMenu.classList.contains('hidden');
+          if (isMenuOpen && !mobileMenu.contains(event.target) && !menuBtn.contains(event.target)) {
+            mobileMenu.classList.add('hidden');
+            menuOpenIcon.classList.remove('hidden');
+            menuCloseIcon.classList.add('hidden');
+            menuBtn.setAttribute('aria-expanded','false');
+          }
+        });
+      }
+    })();
+  </script>
+  <!-- KLG Live Chat Widget (shared) -->
+<!-- KLG Live Chat Widget -->
+<div id="klg-chat" aria-live="polite" class="fixed z-50 bottom-24 left-4 max-w-sm w-80 md:w-96 font-sans">
+  <button id="klg-chat-button" aria-label="Open chat" class="klg-chat-fab" title="Chat with us">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10z" stroke="#fff" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+  </button>
+
+  <div id="klg-chat-window" class="klg-chat-window hidden" role="dialog" aria-modal="false" aria-label="KLG Support Chat">
+    <header class="klg-chat-header">
+      <div>
+        <strong>KLG Support</strong>
+        <div class="text-xs text-gray-300">HR • Accounting • Compliance</div>
+      </div>
+      <div class="klg-chat-actions">
+        <a id="klg-call" href="tel:+917090826994" title="Call now" aria-label="Call now" class="klg-chat-action">📞</a>
+        <a id="klg-wa" href="https://wa.me/917090826994" target="_blank" rel="noopener" title="WhatsApp" class="klg-chat-action">💬</a>
+        <button id="klg-close" aria-label="Close chat" class="klg-chat-action">✕</button>
+      </div>
+    </header>
+
+    <div id="klg-messages" class="klg-chat-messages" tabindex="0" aria-live="polite">
+      <!-- messages appended here -->
+    </div>
+
+    <form id="klg-form" class="klg-chat-input" action="#" onsubmit="return false;">
+      <input id="klg-input" type="text" placeholder="Ask about HR, payroll, compliance, quotes..." aria-label="Type your message" autocomplete="off">
+      <button id="klg-send" aria-label="Send message">Send</button>
+    </form>
+
+    <div class="klg-chat-footer text-xs text-gray-400">If you prefer, call us at <a href="tel:+917090826994" class="underline">+91 70908 26994</a></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  // Minimal rule-based KLG assistant tailored to services
+  const services = {
+    hr: 'We provide HR & Payroll Services — payroll processing, attendance, HR policies, and employee onboarding. Would you like a payroll quote or HR consulting?',
+    payroll: 'Our payroll service covers salary processing, PT/ESI/PF calculations, payslips and statutory remittances. For quotes, please tell us number of employees.',
+    compliance: 'We handle Statutory Compliances including GST, PF, ESI, Profession Tax, Shop & Establishment registrations and returns.',
+    accounting: 'Accounting & Auditing: bookkeeping, reconciliations, financial statements, and tax filing. Tell us which service you need (bookkeeping, audit, income tax).',
+    manpower: 'Manpower Services: temporary staffing, payroll outsourcing and contract staffing tailored for your business needs.',
+    quote: 'To prepare a quote, please tell us the service (HR / Accounting / Compliance / Manpower) and the approximate size of your organization (number of employees).',
+    contact: 'You can call us at +91 70908 26994 or WhatsApp us at the same number. I can connect you to a representative — would you like that?',
+    hello: 'Hello! I\'m the KLG Assistant. I can help with HR, Accounting, Compliance, and Manpower services. What do you need help with today?'
+  };
+
+  const chatBtn = document.getElementById('klg-chat-button');
+  const chatWindow = document.getElementById('klg-chat-window');
+  const closeBtn = document.getElementById('klg-close');
+  const messages = document.getElementById('klg-messages');
+  const form = document.getElementById('klg-form');
+  const input = document.getElementById('klg-input');
+  const callLink = document.getElementById('klg-call');
+  const waLink = document.getElementById('klg-wa');
+
+  function appendMessage(text, sender='agent', attributes={}){
+    const el = document.createElement('div');
+    el.className = 'klg-msg ' + (sender==='user' ? 'user' : 'agent');
+    el.textContent = text;
+    if(attributes.html){ el.innerHTML = attributes.html; }
+    messages.appendChild(el);
+    messages.scrollTop = messages.scrollHeight;
+  }
+
+  function showTyping(cb){
+    const t = document.createElement('div');
+    t.className = 'klg-typing';
+    t.innerHTML = '<span></span><span></span><span></span>';
+    messages.appendChild(t);
+    messages.scrollTop = messages.scrollHeight;
+    return setTimeout(()=>{ t.remove(); cb && cb(); }, 900 + Math.random()*800);
+  }
+
+  function getReply(text){
+    const t = text.toLowerCase();
+    if(/(hi|hello|hey|good morning|good evening)/.test(t)) return services.hello;
+    if(/(hr|payroll|payslip|employee)/.test(t)) return services.hr;
+    if(/(statutory|gst|pf|esi|profession|shop|establish)/.test(t)) return services.compliance;
+    if(/(account|bookkeep|audit|tax|income)/.test(t)) return services.accounting;
+    if(/(manpower|staff|hiring|recruit|temporary)/.test(t)) return services.manpower;
+    if(/(quote|estimate|price|cost)/.test(t)) return services.quote;
+    if(/(contact|call|phone|whatsapp)/.test(t)) return services.contact;
+    // default fallback
+    return 'Thanks for your message. I can help with HR, Accounting, Compliance, Manpower and Quotes. If you want to talk to a human, type "agent" or click the WhatsApp / Call buttons.';
+  }
+
+  function handleUserMessage(text){
+    if(!text || !text.trim()) return;
+    appendMessage(text, 'user');
+    input.value = '';
+
+    if(/^(agent|representative|human|connect)/i.test(text.trim())){
+      showTyping(()=>{
+        appendMessage('Okay — I\'ll connect you. Please use WhatsApp or call and our representative will assist you shortly.');
+      });
+      return;
+    }
+
+    // Simulate typing and reply
+    showTyping(()=>{
+      const reply = getReply(text);
+      appendMessage(reply);
+    });
+  }
+
+  // open chat
+  chatBtn.addEventListener('click', ()=>{
+    chatWindow.classList.toggle('hidden');
+    // focus input when opened
+    if(!chatWindow.classList.contains('hidden')){
+      // small welcome if first open
+      if(!sessionStorage.getItem('klg_chat_seen')){
+        sessionStorage.setItem('klg_chat_seen','1');
+        showTyping(()=> appendMessage(services.hello));
+      }
+      setTimeout(()=> input.focus(),200);
+    }
+  });
+
+  closeBtn.addEventListener('click', ()=> chatWindow.classList.add('hidden'));
+
+  form.addEventListener('submit', (e)=>{
+    e.preventDefault();
+    const text = input.value.trim();
+    handleUserMessage(text);
+  });
+
+  // support send on Enter
+  input.addEventListener('keydown', (e)=>{
+    if(e.key === 'Enter' && !e.shiftKey){
+      e.preventDefault();
+      form.dispatchEvent(new Event('submit'));
+    }
+  });
+
+  // proactive greeting after 6s if user hasn't opened chat
+  setTimeout(()=>{
+    if(!sessionStorage.getItem('klg_chat_seen')){
+      // temporarily show a subtle badge on the fab (small pulse)
+      chatBtn.animate([{boxShadow:'0 8px 30px rgba(14,165,233,0.18)'},{boxShadow:'0 20px 44px rgba(14,165,233,0.32)'}],{duration:900,iterations:2});
+    }
+  },6000);
+
+  // accessibility: focus trap small helper
+  messages.addEventListener('keydown', function(e){ if(e.key==='Escape') closeBtn.click(); });
+
+})();
+</script>
+  </body>
+  </html>
